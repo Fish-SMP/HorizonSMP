@@ -1,3 +1,8 @@
+// =============================================================================
+// КОРЗИНА — глобальное состояние (React Context)
+// Хранится в localStorage этого браузера (у каждого посетителя своя корзина).
+// Использование в компоненте: const { items, add, remove, setQty, clear } = useCart();
+// =============================================================================
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { useCatalog } from "@/hooks/useCatalog";
 
