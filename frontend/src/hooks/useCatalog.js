@@ -17,11 +17,7 @@ export const useCatalog = () => {
 // Номера заказов этого браузера (для «Мои заказы»)
 const KEY = "horizon-orders-v1";
 export const getMyOrders = () => {
-  try {
-    return JSON.parse(localStorage.getItem(KEY) || "[]");
-  } catch {
-    return [];
-  }
+  try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; }
 };
 export const saveMyOrder = (o) =>
   localStorage.setItem(KEY, JSON.stringify([{ id: o.id, code: o.code }, ...getMyOrders()].slice(0, 20)));
