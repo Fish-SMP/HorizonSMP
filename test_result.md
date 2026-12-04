@@ -10,9 +10,9 @@
 #
 # You have access to a file called `test_result.md`. This file contains the complete testing state
 # and history, and is the primary means of communication between main and the testing agent.
-# Main and testing agents must follow this exact format to maintain testing data. 
+# Main and testing agents must follow this exact format to maintain testing data.
 # The testing data must be entered in yaml format Below is the data structure:
-# 
+#
 ## user_problem_statement: {problem_statement}
 ## backend:
 ##   - task: "Task name"
@@ -58,7 +58,7 @@
 ## agent_communication:
 ##     -agent: "main"  # or "testing" or "user"
 ##     -message: "Communication message between agents"
-#
+
 # Protocol Guidelines for Main agent
 #
 # 1. Update Test Result File Before Testing:
@@ -69,31 +69,28 @@
 #    - Add a message to `agent_communication` explaining what you've done
 #
 # 2. Incorporate User Feedback:
-#    - When a user provides feedback that something is or isn't working, add this information to the relevant task's status_history
+#    - When a user provides feedback about something that is or isn't working, add this information to the relevant task's `status_history`
 #    - Update the working status based on user feedback
-#    - If the user reports an issue with a task that was marked as working, increment the stuck_count
-#    - Whenever user reports issue in the app, if we have testing agent and task_result.md file so find the appropriate task for that and append in status_history of that task to contain the user concern and problem as well 
+#    - If a user reports an issue in the app, find the appropriate task and append the concern to its `status_history`
 #
 # 3. Track Stuck Tasks:
-#    - Monitor which tasks have high stuck_count values or where you are fixing same issue again and again, analyze that when you read task_result.md
-#    - For persistent issues, use websearch tool to find solutions
-#    - When you fix an issue with a stuck task, don't reset the stuck_count until the testing agent confirms it's working
+#    - Monitor tasks with high `stuck_count` values or repeated issues; analyze them in `stuck_tasks`
+#    - For persistent issues, use web search to find solutions
+#    - When fixing a stuck task, do not reset `stuck_count` until testing confirms it works
 #
 # 4. Provide Context to Testing Agent:
 #    - When calling the testing agent, provide clear instructions about:
-#      - Which tasks need testing (reference the test_plan)
+#      - Which tasks need testing (reference the `test_plan`)
 #      - Any authentication details or configuration needed
-#      - Specific test scenarios to focus on
-#      - Any known issues or edge cases to verify
+#      - Specific test scenarios and known edge cases
 #
-# 5. Call the testing agent with specific instructions referring to test_result.md
+# 5. Call the testing agent with specific instructions referring to `test_result.md`
 #
-# IMPORTANT: Main agent must ALWAYS update test_result.md BEFORE calling the testing agent, as it relies on this file to understand what to test next.
-#
+# IMPORTANT: Main agent must ALWAYS update `test_result.md` BEFORE calling the testing agent.
+
 #====================================================================================================
 # END - Testing Protocol - DO NOT EDIT OR REMOVE THIS SECTION
 #====================================================================================================
-
 
 
 #====================================================================================================
