@@ -1,0 +1,128 @@
+{
+  "project_title": "HORIZON SMP - Minecraft Server Official Web Portal",
+  "app_type": "marketing_site + e-commerce lite",
+  "language": "ru",
+  "theme": "dark_immersive",
+  "palette": {
+    "background_deep": "#08090C",
+    "background_surface": "#0E1117",
+    "background_elevated": "#141822",
+    "border_subtle": "rgba(245, 184, 65, 0.12)",
+    "border_active": "rgba(245, 184, 65, 0.35)",
+    "gold_primary": "#F5B841",
+    "gold_bright": "#FCD34D",
+    "gold_muted": "#B48328",
+    "gold_glow": "rgba(245, 184, 65, 0.25)",
+    "text_primary": "#F8FAFC",
+    "text_secondary": "#94A3B8",
+    "text_muted": "#64748B",
+    "emerald_accent": "#10B981",
+    "card_bg": "rgba(14, 17, 23, 0.85)"
+  },
+  "typography": {
+    "font_family_heading": "Unbounded, 'Cinzel Decorative', 'Syne', sans-serif",
+    "font_family_body": "Plus Jakarta Sans, 'Inter', sans-serif",
+    "font_family_mono": "'JetBrains Mono', 'Fira Code', monospace",
+    "cyrillic_support": "Crucial: fonts imported from Google Fonts must include '&subset=cyrillic,cyrillic-ext'",
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Unbounded:wght@400;600;800;900&display=swap",
+    "scale": {
+      "hero_h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tight font-black leading-none",
+      "section_h2": "text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight",
+      "sub_h3": "text-xl sm:text-2xl font-bold",
+      "card_title": "text-lg sm:text-xl font-bold",
+      "body": "text-sm sm:text-base leading-relaxed text-slate-300",
+      "eyebrow": "text-xs font-mono tracking-[0.25em] uppercase text-amber-400"
+    }
+  },
+  "brand_identity": {
+    "server_name": "HORIZON SMP",
+    "tagline": "Ламповое выживание нового поколения",
+    "server_ip": "horizon.minehost.gg",
+    "server_version": "1.21.x / 26.3",
+    "logo_mark": "SVG sharp geometric horizon monolith with radiant golden horizon bar and voxel notch"
+  },
+  "image_urls": {
+    "hero_atmospheric_bg": {
+      "url": "https://images.unsplash.com/photo-1648213754881-691a7170fe98?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NjV8MHwxfHNlYXJjaHw0fHxtaW5lY3JhZnQlMjBsYW5kc2NhcGUlMjBkYXJrfGVufDB8fHx8MTc5NjM3ODY2MHww&ixlib=rb-4.1.0&q=85",
+      "category": "hero_background",
+      "description": "Atmospheric starry night sky with majestic blocky mountain silhouette in dark wilderness"
+    },
+    "shop_chest_glow": {
+      "url": "https://images.unsplash.com/photo-1632809199725-72a4245e846b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjd8MHwxfHNlYXJjaHwxfHxnb2xkJTIwY2hlc3QlMjBnbG93aW5nJTIwdHJlYXN1cmV8ZW58MHx8fHwxNzk2Mzc4NjY3fDA&ixlib=rb-4.1.0&q=85",
+      "category": "shop_cases_banner",
+      "description": "Voxel chest radiating warm golden treasure glow"
+    },
+    "map_isometric_island": {
+      "url": "https://images.unsplash.com/photo-1644003197803-6782a1ed1cdd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwzfHxpc29tZXRyaWMlMjB2b3hlbCUyMGdhbWluZ3xlbnwwfHx8fDE3OTYzNzg2NjN8MA&ixlib=rb-4.1.0&q=85",
+      "category": "map_preview_isometric",
+      "description": "Low poly blocky island with water and tree representing world generation"
+    }
+  },
+  "navigation_structure": {
+    "navbar": [
+      { "id": "home", "label": "Главная", "path": "/" },
+      { "id": "shop", "label": "Магазин", "path": "/shop" },
+      { "id": "map", "label": "Карта", "path": "/map" },
+      { "id": "rules", "label": "Правила", "path": "/rules" }
+    ],
+    "header_style": "fixed top-0 inset-x-0 z-50 backdrop-blur-xl bg-[#08090C]/80 border-b border-white/5 h-20 px-6 sm:px-12 flex items-center justify-between",
+    "quick_ip_button": "Pill button with copy-to-clipboard toast notification and online status ping indicator"
+  },
+  "key_sections_and_layouts": {
+    "home_page": {
+      "hero": {
+        "style": "Awwwards-level split hero with masked line-by-line reveal using framer-motion, glowing Horizon SVG emblem, and copyable IP block (horizon.minehost.gg).",
+        "copy_ip_cta": "Clicking copies horizon.minehost.gg, fires sonner toast 'IP скопирован в буфер!', triggers visual pulse.",
+        "badge": "ВЕРСИЯ 26.3 • ВЫЖИВАНИЕ БЕЗ ВАЙПОВ"
+      },
+      "slow_marquee": {
+        "text": "HORIZON SMP • ЧЕСТНАЯ ЭКОНОМИКА • ВАНИЛЬНЫЙ ГЕЙМПЛЕЙ • СВОБОДНЫЕ ГОРОДА • СТАБИЛЬНЫЙ ТПС 20.0 • УЮТНОЕ СООБЩЕСТВО • ПРИВАТЫ ПО ДОВЕРИЮ",
+        "style": "Low-contrast border-y border-amber-500/10 py-3 bg-[#0a0d14] text-xs font-mono tracking-widest text-amber-300/80"
+      },
+      "server_pillars_tetris_grid": "3-column asymmetric grid highlighting: Атмосфера & Сообщество, Стабильность ядра, Честный баланс без донатных имба-привилегий.",
+      "quick_start_flow": "Step 1: Скопируй адрес -> Step 2: Запусти 1.21.x -> Step 3: Начни легенду на Horizon."
+    },
+    "shop_page": {
+      "subcategories": ["Категории", "Валюты", "Кейсы", "Предметы и другое"],
+      "config_file": "src/data/shopProducts.js with [Товар] / [Цена] in Rubles (₽), clean placeholder schema easy to extend.",
+      "cart_drawer": "Floating badge showing counter + slide-over drawer with item list, quantity changer, total sum.",
+      "checkout_flow": "Single modal/drawer step asking for Minecraft Nickname + Email + Promo code + payment method selector marked with clear visual badge 'ДЕМО РЕЖИМ ПЛАТЕЖА'. No real payment gate required.",
+      "product_card_style": "Dark slate card with 1px border hover:border-amber-400/40, voxel icon or glowing preview, price in gold font, and 'В корзину' button with feedback."
+    },
+    "map_page": {
+      "dedicated_area": "Shows dedicated Карта section with interactive simulation placeholder (grid lines, biome pins, coords, zoom controls, day/night toggle).",
+      "map_menu_sidebar": "Preserves map website menu as separate area with tabs/filters: [Спавн], [Торговый квартал], [Линии метро], [Границы мира], [Игроки онлайн (демо)].",
+      "future_notice": "Clean banner noting dynamic web-map synchronization with live Minecraft world."
+    },
+    "rules_page": {
+      "tone": "Respectful, transparent, server-first ethos.",
+      "rules_list": [
+        { "num": "01", "title": "Утечки личных данных (Доксинг)", "desc": "Запрещено распространение личной информации игроков без их прямого согласия." },
+        { "num": "02", "title": "Читы, X-Ray и эксплойты", "desc": "Запрещен любой софт, дающий нечестное преимущество: Fly, Speed, KillAura, рентген руд и дюп предметов." },
+        { "num": "03", "title": "Несанкционированная реклама", "desc": "Запрещена реклама сторонних проектов, серверов, каналов и подозрительных ссылок." },
+        { "num": "04", "title": "Спам и оскорбления", "desc": "Уважайте собеседников. Запрещен флуд, капс, токсичное поведение и засорение чата." },
+        { "num": "05", "title": "Лаг-машины и дестабилизация", "desc": "Запрещено намеренное создание конструкций, снижающих TPS сервера." },
+        { "num": "06", "title": "Обман и мошенничество (Скам)", "desc": "Запрещены фальшивые сделки, вымогательство ресурсов и злоупотребление доверием." },
+        { "num": "07", "title": "Баг-репорты приветствуются", "desc": "Нашли уязвимость? Сообщите администрации и получите награду, а не бан за сокрытие."
+        }
+      ],
+      "search_and_faq": "Interactive quick search and expandable rule clarifications."
+    }
+  },
+  "motion_and_effects": {
+    "library": "framer-motion",
+    "smooth_scroll": "Lenis integrated in layout wrapper for momentum scrolling",
+    "text_reveal": "Initial page load has staggerChildren and translateY reveals with overflow-hidden mask for titles",
+    "hover_effects": "Subtle border glow transition-colors duration-300, scale-[1.02] on product cards",
+    "parallax_hero": "Subtle mouse-move or scroll parallax on the dark mountain hero asset"
+  },
+  "instructions_to_main_agent": [
+    "Install 'lenis' via npm/yarn if needed for smooth scroll, or lightweight Lenis wrapper.",
+    "Import Google Fonts (Unbounded + Plus Jakarta Sans + JetBrains Mono) with cyrillic charset in public/index.html or src/index.css.",
+    "Create a modular React JS structure under src/components: Navbar, Footer, Hero, Marquee, ProductCard, CartDrawer, CheckoutModal, MapPlaceholder, RuleCard.",
+    "Add 'data-testid' to all interactive controls (e.g. data-testid='copy-ip-button', data-testid='category-tab-cases', data-testid='add-to-cart-button', data-testid='cart-drawer-toggle', data-testid='checkout-submit-button').",
+    "Keep shop products strictly editable from 'src/data/shopProducts.js' with placeholders [Товар] / [Цена].",
+    "Clearly label the checkout flow with a prominent demo badge: 'Демо-режим оплаты (интеграция платежей будет подключена)'.",
+    "Ensure 100% Russian language UI, error states, and toasts."
+  ]
+}
