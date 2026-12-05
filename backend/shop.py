@@ -94,8 +94,8 @@ async def create_order(payload: OrderIn, user: dict = Depends(require_user)):
 
 
 @router.get("/orders/{order_id}")
-async def get_order(order_id: str):
-    order = await _db.orders.find_one({"id": order_id})
+async def get_order(order_id: str, user: dict = Depends(require_user)):
+    order = await _db.orders.find_one({"id": order_id, "account_id": user["id"]})
     if not order:
         raise HTTPException(404, "Заказ не найден")
     return _public(order)
