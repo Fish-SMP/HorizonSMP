@@ -76,6 +76,14 @@ export default function AdminPage() {
       catch (e) { if (e.response?.status === 401) { sessionStorage.removeItem(TOKEN_KEY); setToken(null); } throw e; }
     },
   });
+  const { data: rewardData, isLoading: rewardsLoading, refetch: refetchRewards } = useQuery({
+    queryKey: ["admin-case-openings", token],
+    enabled: Boolean(token),
+    queryFn: async () => {
+      try { return (await axios.get(`${API}/admin/case-openings`, auth)).data; }
+      catch (e) { if (e.response?.status === 401) { sessionStorage.removeItem(TOKEN_KEY); setToken(null); } throw e; }
+    },
+  });
   if (!token) return <main className="px-5"><Login onToken={setToken} /></main>;
 
   const setStatus = async (id, status) => {
@@ -83,6 +91,11 @@ export default function AdminPage() {
     catch (e) { toast.error(errText(e)); }
   };
   const orders = Array.isArray(data?.orders) ? data.orders : [];
+  const openings = Array.isArray(rewardData?.openings) ? rewardData.openings : [];
+  const markRewardIssued = async (id) => {
+    try { await axios.post(`${API}/admin/case-openings/${id}/issued`, {}, auth); toast.success("Награда отмечена как выданная"); refetchRewards(); }
+    catch (e) { toast.error(errText(e)); }
+  };
 
   return (
     <main className="mx-auto max-w-5xl px-5 pt-32 sm:px-10" data-testid="admin-page">
@@ -103,6 +116,24 @@ export default function AdminPage() {
           {orders.map((o) => <OrderRow key={o.id} o={o} onStatus={setStatus} />)}
         </div>
       )}
+      <section className="mt-12" data-testid="admin-case-rewards">
+        <h2 className="mb-4 font-display text-2xl font-black text-white">Выдача наград кейсов</h2>
+        <p className="mb-4 text-sm text-zinc-400">После открытия кейса награда появляется здесь. Выдайте её игроку в игре и отметьте как выполненную.</p>
+        {rewardsLoading ? <Loader2 className="animate-spin text-gold" /> : openings.length === 0 ? <p className="text-sm text-zinc-400">Открытий пока нет.</p> :
+          <div className="space-y-3">{openings.map((opening) => (
+            <div key={opening.id} className="flex flex-wrap items-center justify-between gap-4 border border-white/10 bg-[#0E1117] p-4" data-testid={`admin-case-reward-${opening.id}`}>
+              <div className="min-w-0">
+                <p className="font-mono text-sm text-gold">{opening.nickname} <span className="text-zinc-500">· {opening.case_name}</span></p>
+                <p className="mt-1 text-sm text-white">{opening.label} — <b>{opening.amount} {opening.currency}</b></p>
+                <p className="mt-1 text-xs text-zinc-500">{new Date(opening.opened_at).toLocaleString("ru-RU")} · {opening.rarity}</p>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className={`font-mono text-xs ${opening.status === "issued" ? "text-emerald-400" : "text-gold"}`}>{opening.status === "issued" ? "Выдано" : "Ожидает выдачи"}</span>
+                {opening.status !== "issued" && <button onClick={() => markRewardIssued(opening.id)} className="border border-gold/40 px-3 py-2 font-mono text-xs text-gold hover:bg-gold/10">Отметить выданной</button>}
+              </div>
+            </div>
+          ))}</div>}
+      </section>
     </main>
   );
 }
