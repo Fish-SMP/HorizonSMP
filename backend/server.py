@@ -15,6 +15,7 @@ load_dotenv(ROOT_DIR / ".env")
 
 import shop  # noqa: E402
 import admin_auth  # noqa: E402
+import account_auth  # noqa: E402
 
 client = AsyncIOMotorClient(os.environ["MONGO_URL"])
 db = client[os.environ["DB_NAME"]]
@@ -24,16 +25,14 @@ api = APIRouter(prefix="/api")
 
 shop.init(db)
 admin_auth.init(db)
+account_auth.init(db)
 
-# --- Маршруты -------------------------------------------------
+
 @api.get("/")
 async def root():
     return {"message": "HORIZON SMP API", "payments": "manual-transfer"}
 
 
-# --- Статус сервера (онлайн/игроки) ---------------------------
-# Данные берутся из публичного API mcsrvstat.us и кешируются на 60 секунд,
-# чтобы не превышать лимиты. Адрес сервера — MC_SERVER_ADDRESS в backend/.env.
 STATUS_TTL = 60
 _status_cache = {"at": 0.0, "data": None}
 
@@ -45,11 +44,11 @@ async def server_status():
     address = os.environ["MC_SERVER_ADDRESS"]
     try:
         async with httpx.AsyncClient(timeout=8) as http:
-            r = await http.get(
+            response = await http.get(
                 f"https://api.mcsrvstat.us/3/{address}",
                 headers={"User-Agent": "HorizonSMP-Website"},
             )
-        raw = r.json()
+        raw = response.json()
         players = raw.get("players") or {}
         data = {
             "online": bool(raw.get("online")),
@@ -57,8 +56,8 @@ async def server_status():
             "players_max": players.get("max"),
             "checked_at": datetime.now(timezone.utc).isoformat(),
         }
-    except Exception as e:  # API недоступен — статус неизвестен
-        logging.warning("status check failed: %s", e)
+    except Exception as exc:
+        logging.warning("status check failed: %s", exc)
         data = {"online": None, "players_online": None, "players_max": None,
                 "checked_at": datetime.now(timezone.utc).isoformat()}
     _status_cache.update(at=time.time(), data=data)
@@ -68,6 +67,7 @@ async def server_status():
 app.include_router(api)
 app.include_router(shop.router)
 app.include_router(admin_auth.router)
+app.include_router(account_auth.router)
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
@@ -77,6 +77,11 @@ app.add_middleware(
 )
 
 logging.basicConfig(level=logging.INFO)
+
+
+@app.on_event("startup")
+async def ensure_database_indexes():
+    await account_auth.ensure_indexes()
 
 
 @app.on_event("shutdown")
