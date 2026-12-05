@@ -36,7 +36,7 @@ export default function ProfilePage() {
             <div className="flex items-center justify-between gap-4"><div><p className="eyebrow">Аккаунт</p><h2 className="mt-2 font-display text-xl font-bold text-white">{user?.nickname || "Игрок"}</h2><p className="mt-1 text-sm text-zinc-400">{user?.email}</p></div><Package className="text-gold" size={28} /></div>
           </div>
           <section className="border border-white/10 bg-[#0E1117] p-6" data-testid="profile-inventory">
-            <div className="mb-5 flex items-center justify-between"><div><p className="eyebrow">Инвентарь</p><h2 className="mt-1 font-display text-xl font-bold text-white">Ваши кейсы</h2></div><span className="font-mono text-sm text-zinc-400">{isLoading ? "…" : count} шт.</span></div>
+            <div className="mb-5 flex items-center justify-between"><div><p className="eyebrow">Инвентарь</p><div className="mt-1 flex items-center gap-3"><h2 className="font-display text-xl font-bold text-white">Ваши кейсы</h2>{Number(data?.new_items || 0) > 0 && <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-red-600 px-1.5 font-mono text-xs font-bold text-white" aria-label="Новые предметы">{data.new_items}</span>}</div></div><span className="font-mono text-sm text-zinc-400">{isLoading ? "…" : count} шт.</span></div>
             {isLoading ? <p className="text-sm text-zinc-400">Загружаем инвентарь…</p> : count === 0 ? <p className="text-sm text-zinc-400">Пока пусто. Купленные кейсы появятся здесь после подтверждения оплаты.</p> :
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
                 {cases.filter((product) => Number(inventory[product.id] || 0) > 0).map((product) => (
