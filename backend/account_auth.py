@@ -122,11 +122,16 @@ async def require_user(request: Request) -> dict:
 
 @router.post("/register")
 async def register(payload: RegisterIn):
+    if len(payload.password.encode()) > 72:
+        raise HTTPException(400, "Пароль слишком длинный (максимум 72 байта)")
     email = payload.email.lower()
     existing = await _db.users.find_one({"email": email})
     if existing and existing.get("verified"):
         raise HTTPException(409, "Аккаунт с этой почтой уже существует")
     if existing:
+        sent = existing.get("verification_sent_at")
+        if sent and datetime.fromisoformat(sent) > datetime.now(timezone.utc) - timedelta(seconds=60):
+            raise HTTPException(429, "Новый код можно запросить через минуту")
         await _db.users.update_one(
             {"email": email},
             {"$set": {"password_hash": bcrypt.hashpw(payload.password.encode(), bcrypt.gensalt()).decode(),
@@ -187,6 +192,8 @@ async def resend_code(payload: ResendIn):
 
 @router.post("/login")
 async def login(payload: LoginIn):
+    if len(payload.password.encode()) > 72:
+        raise HTTPException(401, "Неверная почта или пароль")
     email = payload.email.lower()
     user = await _db.users.find_one({"email": email})
     if not user or not bcrypt.checkpw(payload.password.encode(), user["password_hash"].encode()):
