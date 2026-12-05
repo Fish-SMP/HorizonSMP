@@ -52,8 +52,11 @@ export const AuthProvider = ({ children }) => {
     return data;
   };
 
-  const register = async (email, password, nickname) =>
-    (await axios.post(`${API}/auth/register`, { email, password, nickname })).data;
+  const register = async (email, password, nickname) => {
+    const { data } = await axios.post(`${API}/auth/register`, { email, password, nickname });
+    if (data.token) saveToken(data.token);
+    return data;
+  };
 
   const verify = async (email, code) => {
     const { data } = await axios.post(`${API}/auth/verify`, { email, code });
