@@ -17,6 +17,7 @@ import ShopPage from "@/pages/ShopPage";
 import MapPage from "@/pages/MapPage";
 import RulesPage from "@/pages/RulesPage";
 import OrderPage from "@/pages/OrderPage";
+import MyOrdersPage from "@/pages/MyOrdersPage";
 import AdminPage from "@/pages/AdminPage";
 
 function App() {
@@ -31,6 +32,7 @@ function App() {
           <Route path="/shop" element={<ShopPage />} />
           <Route path="/map" element={<MapPage />} />
           <Route path="/rules" element={<RulesPage />} />
+          <Route path="/my-orders" element={<MyOrdersPage />} />
           <Route path="/order/:id" element={<OrderPage />} />
           <Route path="/admin" element={<AdminPage />} />
           <Route path="*" element={<HomePage />} />
