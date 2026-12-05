@@ -29,7 +29,6 @@ class CartItem(BaseModel):
 
 
 class OrderIn(BaseModel):
-    nickname: str = Field(pattern=r"^[A-Za-z0-9_]{3,16}$")
     items: List[CartItem] = Field(min_length=1, max_length=50)
 
 
@@ -81,7 +80,7 @@ async def create_order(payload: OrderIn, user: dict = Depends(require_user)):
         "id": str(uuid.uuid4()),
         "code": "HZ-" + secrets.token_hex(3).upper(),
         "account_id": user["id"],
-        "nickname": payload.nickname,
+        "nickname": user["nickname"],
         "email": user["email"],
         "items": items,
         "total": sum(item["price"] * item["quantity"] for item in items),
