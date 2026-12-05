@@ -47,7 +47,8 @@ def _clean(doc: dict) -> dict:
 
 
 def _cases_left(order: dict) -> dict:
-    if order["status"] not in ("paid", "delivered"):
+    # Кейсы новых заказов зачисляются в профиль; из заказа их повторно открыть нельзя.
+    if order.get("account_id") or order["status"] not in ("paid", "delivered"):
         return {}
     left = {i["product_id"]: i["quantity"] for i in order["items"] if i["category"] == "cases"}
     for opening in order.get("case_openings", []):
@@ -172,17 +173,22 @@ async def admin_set_status(order_id: str, payload: StatusIn):
     order = await _db.orders.find_one({"id": order_id})
     if not order:
         raise HTTPException(404, "Заказ не найден")
-    previous = order["status"]
-    await _db.orders.update_one({"id": order_id}, {"$set": {"status": payload.status}})
-    if previous != "paid" and payload.status == "paid" and order.get("account_id"):
-        increments = {
-            f"case_inventory.{item['product_id']}": item["quantity"]
-            for item in order["items"] if item["category"] == "cases"
-        }
-        total_new = sum(increments.values())
-        if increments:
-            await _db.users.update_one(
-                {"id": order["account_id"]},
-                {"$inc": {**increments, "new_items": total_new}},
-            )
+    if payload.status == "paid":
+        result = await _db.orders.update_one(
+            {"id": order_id, "cases_credited": {"$ne": True}},
+            {"$set": {"status": "paid", "cases_credited": True}},
+        )
+        if result.modified_count and order.get("account_id"):
+            increments = {
+                f"case_inventory.{item['product_id']}": item["quantity"]
+                for item in order["items"] if item["category"] == "cases"
+            }
+            total_new = sum(increments.values())
+            if increments:
+                await _db.users.update_one(
+                    {"id": order["account_id"]},
+                    {"$inc": {**increments, "new_items": total_new}},
+                )
+    else:
+        await _db.orders.update_one({"id": order_id}, {"$set": {"status": payload.status}})
     return {"ok": True, "status": payload.status}
