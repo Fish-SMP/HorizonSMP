@@ -42,6 +42,7 @@ export default function AuthPage() {
           <label className="block text-xs text-zinc-400">Пароль<input required type="password" value={password} onChange={(e) => setPassword(e.target.value)} minLength={8} maxLength={72} className="mt-2 w-full border border-white/10 bg-black/40 px-4 py-3 text-sm text-white outline-none focus:border-gold/60" /></label>
           <button disabled={loading} className="pixel-btn flex w-full items-center justify-center gap-2 bg-gold py-4 font-display text-xs font-bold uppercase text-black disabled:opacity-50">{loading && <Loader2 size={15} className="animate-spin" />}{mode === "login" ? "Войти" : "Создать аккаунт"}</button>
         </form>}
+        {mode === "login" && <button type="button" onClick={() => run(async () => { await resendCode(email); setMode("verify"); toast.success("Если аккаунт ожидает подтверждения, код отправлен"); })} className="mt-4 text-xs text-gold underline">Запросить код подтверждения почты</button>}
         <p className="mt-5 text-xs leading-relaxed text-zinc-500">Для регистрации потребуется подтвердить почту. Пароль хранится в виде защищённого хеша.</p>
       </section>
       {mode === "verify" && (
