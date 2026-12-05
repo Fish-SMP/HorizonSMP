@@ -109,3 +109,47 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   .marquee-track, .scanline { animation: none; }
 }
+
+/* Пользовательские темы профиля. "system" следует системной настройке ОС. */
+html[data-theme="light"] body,
+html[data-theme="system"] body {
+  background: #f3f1eb;
+  color: #202124;
+}
+html[data-theme="light"] .bg-\[\#08090C\],
+html[data-theme="system"] .bg-\[\#08090C\] { background-color: #f3f1eb; }
+html[data-theme="light"] .bg-\[\#0E1117\],
+html[data-theme="system"] .bg-\[\#0E1117\],
+html[data-theme="light"] .bg-\[\#0B0D12\],
+html[data-theme="system"] .bg-\[\#0B0D12\] { background-color: #ffffff; }
+html[data-theme="light"] .text-white,
+html[data-theme="system"] .text-white { color: #202124; }
+html[data-theme="light"] .text-zinc-200,
+html[data-theme="system"] .text-zinc-200,
+html[data-theme="light"] .text-zinc-300,
+html[data-theme="system"] .text-zinc-300 { color: #454545; }
+html[data-theme="light"] .text-zinc-400,
+html[data-theme="system"] .text-zinc-400 { color: #666666; }
+html[data-theme="light"] .border-white\/10,
+html[data-theme="system"] .border-white\/10,
+html[data-theme="light"] .border-white\/5,
+html[data-theme="system"] .border-white\/5 { border-color: rgba(25, 25, 25, 0.14); }
+html[data-theme="light"] input,
+html[data-theme="system"] input { color: #202124; }
+html[data-theme="light"] .bg-black\/40,
+html[data-theme="system"] .bg-black\/40 { background-color: #f8f8f6; }
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme="system"] body { background: #08090C; color: #F8FAFC; }
+  html[data-theme="system"] .bg-\[\#08090C\] { background-color: #08090C; }
+  html[data-theme="system"] .bg-\[\#0E1117\] { background-color: #0E1117; }
+  html[data-theme="system"] .bg-\[\#0B0D12\] { background-color: #0B0D12; }
+  html[data-theme="system"] .text-white { color: #fff; }
+  html[data-theme="system"] .text-zinc-200 { color: #e4e4e7; }
+  html[data-theme="system"] .text-zinc-300 { color: #d4d4d8; }
+  html[data-theme="system"] .text-zinc-400 { color: #a1a1aa; }
+  html[data-theme="system"] .border-white\/10 { border-color: rgba(255,255,255,.1); }
+  html[data-theme="system"] .border-white\/5 { border-color: rgba(255,255,255,.05); }
+  html[data-theme="system"] input { color: #fff; }
+  html[data-theme="system"] .bg-black\/40 { background-color: rgba(0,0,0,.4); }
+}
