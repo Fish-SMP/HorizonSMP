@@ -205,7 +205,7 @@ async def login(payload: LoginIn):
 
 @router.get("/me")
 async def me(user: dict = Depends(require_user)):
-    return user
+    return {key: user.get(key) for key in ("id", "email", "nickname", "theme", "new_items", "created_at")}
 
 
 @router.patch("/theme")
