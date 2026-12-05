@@ -96,11 +96,18 @@ async def _issue_code(email: str):
         raise HTTPException(503, "Не удалось отправить письмо. Попробуйте позже.") from exc
 
 
+def _jwt_secret() -> str:
+    secret = os.environ.get("JWT_SECRET")
+    if not secret:
+        raise HTTPException(503, "Авторизация не настроена: добавьте JWT_SECRET в переменные окружения backend.")
+    return secret
+
+
 def _token(user: dict) -> str:
     now = datetime.now(timezone.utc)
     return jwt.encode(
         {"sub": str(user["id"]), "type": "user", "exp": now + timedelta(days=14)},
-        os.environ["JWT_SECRET"], algorithm=JWT_ALG,
+        _jwt_secret(), algorithm=JWT_ALG,
     )
 
 
@@ -109,7 +116,7 @@ async def require_user(request: Request) -> dict:
     if not auth.startswith("Bearer "):
         raise HTTPException(401, "Войдите в аккаунт")
     try:
-        payload = jwt.decode(auth[7:], os.environ["JWT_SECRET"], algorithms=[JWT_ALG])
+        payload = jwt.decode(auth[7:], _jwt_secret(), algorithms=[JWT_ALG])
     except jwt.InvalidTokenError as exc:
         raise HTTPException(401, "Сессия истекла, войдите снова") from exc
     if payload.get("type") != "user":
