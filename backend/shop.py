@@ -189,6 +189,8 @@ async def admin_set_status(order_id: str, payload: StatusIn):
                     {"id": order["account_id"]},
                     {"$inc": {**increments, "new_items": total_new}},
                 )
+        elif order.get("cases_credited"):
+            await _db.orders.update_one({"id": order_id}, {"$set": {"status": "paid"}})
     else:
         await _db.orders.update_one({"id": order_id}, {"$set": {"status": payload.status}})
     return {"ok": True, "status": payload.status}
