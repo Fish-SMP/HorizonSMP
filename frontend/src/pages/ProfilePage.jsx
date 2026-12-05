@@ -22,9 +22,9 @@ export default function ProfilePage() {
     refetchInterval: 30000,
   });
   const cases = useMemo(() => products.filter((p) => p.category === "cases"), [products]);
+  useEffect(() => { if (data) refreshUser().catch(() => {}); }, [data, refreshUser]);
   if (!token) return <Navigate to="/account" replace />;
-
-  useEffect(() => { if (data) refreshUser().catch(() => {}); }, [data, refreshUser]);\n  const inventory = data?.case_inventory || {};
+  const inventory = data?.case_inventory || {};
   const count = Object.values(inventory).reduce((sum, value) => sum + Number(value || 0), 0);
 
   return (
