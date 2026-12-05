@@ -74,6 +74,8 @@ def _send_code_sync(email: str, code: str):
 
 
 async def _issue_code(email: str):
+    if not all(os.environ.get(key) for key in ("SMTP_HOST", "SMTP_USER", "SMTP_PASSWORD")):
+        raise HTTPException(503, "Отправка почты не настроена: задайте SMTP_HOST, SMTP_USER и SMTP_PASSWORD в backend.")
     code = f"{secrets.randbelow(1_000_000):06d}"
     now = datetime.now(timezone.utc)
     await _db.users.update_one(
