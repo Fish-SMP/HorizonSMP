@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { Box, Clock3, Package, Palette } from "lucide-react";
@@ -13,7 +13,7 @@ import { CaseOpener } from "@/components/shop/CaseOpener";
 const THEMES = [{ id: "dark", label: "Тёмная" }, { id: "light", label: "Светлая" }, { id: "system", label: "Системная" }];
 
 export default function ProfilePage() {
-  const { token, user, headers, updateTheme } = useAuth();
+  const { token, user, headers, updateTheme, refreshUser, logout } = useAuth();
   const { products } = useCatalog();
   const { data, isLoading, refetch } = useQuery({
     queryKey: ["profile", token],
@@ -24,7 +24,7 @@ export default function ProfilePage() {
   const cases = useMemo(() => products.filter((p) => p.category === "cases"), [products]);
   if (!token) return <Navigate to="/account" replace />;
 
-  const inventory = data?.case_inventory || {};
+  useEffect(() => { if (data) refreshUser().catch(() => {}); }, [data, refreshUser]);\n  const inventory = data?.case_inventory || {};
   const count = Object.values(inventory).reduce((sum, value) => sum + Number(value || 0), 0);
 
   return (
@@ -58,7 +58,7 @@ export default function ProfilePage() {
         <aside className="h-fit border border-white/10 bg-[#0E1117] p-6">
           <div className="mb-4 flex items-center gap-2"><Palette className="text-gold" size={18} /><h2 className="font-display font-bold text-white">Тема сайта</h2></div>
           <div className="space-y-2">{THEMES.map((theme) => <button key={theme.id} onClick={() => updateTheme(theme.id)} className={`w-full border px-4 py-3 text-left text-sm ${(user?.theme || "dark") === theme.id ? "border-gold text-gold" : "border-white/10 text-zinc-400"}`}>{theme.label}{theme.id === "system" ? " — как в системе" : ""}</button>)}</div>
-          <p className="mt-4 text-xs leading-relaxed text-zinc-500">Системная тема автоматически следует настройкам светлого или тёмного режима устройства.</p>
+          <p className="mt-4 text-xs leading-relaxed text-zinc-500">Системная тема автоматически следует настройкам светлого или тёмного режима устройства.</p><button onClick={logout} className="mt-6 w-full border border-white/10 py-3 text-xs uppercase tracking-widest text-zinc-400 hover:border-red-400/40 hover:text-red-300">Выйти из аккаунта</button>
         </aside>
       </div>
     </main>
