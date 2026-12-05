@@ -28,11 +28,11 @@ export default function AuthPage() {
     <main className="mx-auto max-w-4xl px-5 sm:px-10" data-testid="account-auth-page">
       <PageHeader eyebrow="Аккаунт HORIZON" title={["Личный кабинет"]} subtitle="Войдите или создайте аккаунт, чтобы хранить покупки и кейсы в одном месте." />
       <section className="mx-auto max-w-lg border border-white/10 bg-[#0E1117] p-6 sm:p-8">
-        <div className="mb-6 grid grid-cols-2 border-b border-white/10">
+        {mode !== "verify" && <div className="mb-6 grid grid-cols-2 border-b border-white/10">
           <button onClick={() => setMode("login")} className={`py-3 font-mono text-xs uppercase tracking-widest ${mode === "login" ? "border-b-2 border-gold text-gold" : "text-zinc-500"}`}>Вход</button>
           <button onClick={() => setMode("register")} className={`py-3 font-mono text-xs uppercase tracking-widest ${mode === "register" ? "border-b-2 border-gold text-gold" : "text-zinc-500"}`}>Регистрация</button>
-        </div>
-        <form className="space-y-4" onSubmit={(event) => {
+        </div>}
+        {mode !== "verify" && <form className="space-y-4" onSubmit={(event) => {
           event.preventDefault();
           if (mode === "login") run(async () => { await login(email, password); toast.success("Вход выполнен"); navigate("/profile"); });
           else run(async () => { await register(email, password, nickname); setMode("verify"); toast.success("Код отправлен на почту"); });
@@ -41,7 +41,7 @@ export default function AuthPage() {
           <label className="block text-xs text-zinc-400">Электронная почта<input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className="mt-2 w-full border border-white/10 bg-black/40 px-4 py-3 text-sm text-white outline-none focus:border-gold/60" /></label>
           <label className="block text-xs text-zinc-400">Пароль<input required type="password" value={password} onChange={(e) => setPassword(e.target.value)} minLength={8} maxLength={72} className="mt-2 w-full border border-white/10 bg-black/40 px-4 py-3 text-sm text-white outline-none focus:border-gold/60" /></label>
           <button disabled={loading} className="pixel-btn flex w-full items-center justify-center gap-2 bg-gold py-4 font-display text-xs font-bold uppercase text-black disabled:opacity-50">{loading && <Loader2 size={15} className="animate-spin" />}{mode === "login" ? "Войти" : "Создать аккаунт"}</button>
-        </form>
+        </form>}
         <p className="mt-5 text-xs leading-relaxed text-zinc-500">Для регистрации потребуется подтвердить почту. Пароль хранится в виде защищённого хеша.</p>
       </section>
       {mode === "verify" && (
