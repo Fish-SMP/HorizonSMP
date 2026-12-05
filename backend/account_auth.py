@@ -123,7 +123,7 @@ async def require_user(request: Request) -> dict:
         raise HTTPException(401, "Сессия истекла, войдите снова") from exc
     if payload.get("type") != "user":
         raise HTTPException(403, "Недействительная сессия")
-    user = await _db.users.find_one({"id": payload.get("sub"), "verified": True}, {"_id": 0, "password_hash": 0, "verification_code_hash": 0})
+    user = await _db.users.find_one({"id": payload.get("sub")}, {"_id": 0, "password_hash": 0, "verification_code_hash": 0})
     if not user:
         raise HTTPException(401, "Аккаунт не найден")
     return user
@@ -137,26 +137,33 @@ async def register(payload: RegisterIn):
     existing = await _db.users.find_one({"email": email})
     if existing and existing.get("verified"):
         raise HTTPException(409, "Аккаунт с этой почтой уже существует")
+    now = datetime.now(timezone.utc).isoformat()
+    password_hash = bcrypt.hashpw(payload.password.encode(), bcrypt.gensalt()).decode()
     if existing:
-        sent = existing.get("verification_sent_at")
-        if sent and datetime.fromisoformat(sent) > datetime.now(timezone.utc) - timedelta(seconds=60):
-            raise HTTPException(429, "Новый код можно запросить через минуту")
         await _db.users.update_one(
             {"email": email},
-            {"$set": {"password_hash": bcrypt.hashpw(payload.password.encode(), bcrypt.gensalt()).decode(),
-                      "nickname": payload.nickname}},
+            {"$set": {
+                "password_hash": password_hash,
+                "nickname": payload.nickname,
+                "verified": True,
+                "verified_at": now,
+            }, "$unset": {
+                "verification_code_hash": "",
+                "verification_expires": "",
+                "verification_attempts": "",
+            }},
         )
+        user = await _db.users.find_one({"email": email})
     else:
-        await _db.users.insert_one({
+        user = {
             "id": secrets.token_urlsafe(18), "email": email,
-            "password_hash": bcrypt.hashpw(payload.password.encode(), bcrypt.gensalt()).decode(),
-            "nickname": payload.nickname, "verified": False,
-            "created_at": datetime.now(timezone.utc).isoformat(),
+            "password_hash": password_hash,
+            "nickname": payload.nickname, "verified": True,
+            "created_at": now, "verified_at": now,
             "theme": "dark", "new_items": 0,
-        })
-    await _issue_code(email)
-    return {"ok": True, "verification_required": True, "email": email}
-
+        }
+        await _db.users.insert_one(user)
+    return {"ok": True, "token": _token(user)}
 
 @router.post("/verify")
 async def verify(payload: VerifyIn):
@@ -207,8 +214,6 @@ async def login(payload: LoginIn):
     user = await _db.users.find_one({"email": email})
     if not user or not bcrypt.checkpw(payload.password.encode(), user["password_hash"].encode()):
         raise HTTPException(401, "Неверная почта или пароль")
-    if not user.get("verified"):
-        raise HTTPException(403, "Сначала подтвердите почту")
     return {"token": _token(user)}
 
 
