@@ -1,5 +1,5 @@
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from "sonner";
 import { CartProvider } from "@/context/CartContext";
 import { AuthProvider } from "@/context/AuthContext";
@@ -12,7 +12,6 @@ import ShopPage from "@/pages/ShopPage";
 import MapPage from "@/pages/MapPage";
 import RulesPage from "@/pages/RulesPage";
 import OrderPage from "@/pages/OrderPage";
-import MyOrdersPage from "@/pages/MyOrdersPage";
 import AdminPage from "@/pages/AdminPage";
 import AuthPage from "@/pages/AuthPage";
 import ProfilePage from "@/pages/ProfilePage";
@@ -30,7 +29,7 @@ function App() {
             <Route path="/shop" element={<ShopPage />} />
             <Route path="/map" element={<MapPage />} />
             <Route path="/rules" element={<RulesPage />} />
-            <Route path="/my-orders" element={<MyOrdersPage />} />
+            <Route path="/my-orders" element={<Navigate to="/profile" replace />} />
             <Route path="/account" element={<AuthPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/order/:id" element={<OrderPage />} />
