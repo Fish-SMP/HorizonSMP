@@ -16,6 +16,7 @@ export const SERVER = {
 export const NAV_LINKS = [
   { path: "/", label: "Главная", testId: "nav-home" },
   { path: "/shop", label: "Магазин", testId: "nav-shop" },
+  { path: "/my-orders", label: "Мои заказы", testId: "nav-my-orders" },
   { path: "/map", label: "Карта", testId: "nav-map" },
   { path: "/rules", label: "Правила", testId: "nav-rules" },
 ];
