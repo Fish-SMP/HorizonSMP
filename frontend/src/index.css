@@ -66,8 +66,8 @@ html.lenis, html.lenis body { height: auto; }
 .hover\\:bg-gold:hover { background-color: #F5B841; }
 .bg-gold-bright, .hover\\:bg-gold-bright:hover, .group:hover .group-hover\\:bg-gold-bright { background-color: #FCD34D; }
 .border-gold { border-color: #F5B841; }
-.text-outline { color: transparent; -webkit-text-stroke: 1px rgba(248, 250, 252, 0.45); }
-.text-outline-gold { color: transparent; -webkit-text-stroke: 1.5px #F5B841; }
+.text-outline { color: #9CA3AF; -webkit-text-fill-color: #9CA3AF; -webkit-text-stroke: 1px rgba(248, 250, 252, 0.45); }
+.text-outline-gold { color: #F5B841; -webkit-text-fill-color: #F5B841; -webkit-text-stroke: 1.5px #F5B841; }
 
 /* Воксельная сетка — «блочный» Minecraft-фон */
 .bg-voxel {
