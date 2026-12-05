@@ -152,13 +152,47 @@ async def open_inventory_case(payload: OpenCaseIn, user: dict = Depends(require_
         raise HTTPException(400, "Такого кейса нет в инвентаре")
     drop = _rng.choices(product["drops"], weights=[item["chance"] for item in product["drops"]], k=1)[0]
     opening = {
+        "id": str(uuid.uuid4()),
         "product_id": product["id"], "case_name": product["name"],
         "rarity": drop["rarity"], "label": drop["label"],
         "amount": drop["amount"], "currency": drop["currency"],
+        "account_id": user["id"], "nickname": user["nickname"], "email": user["email"],
+        "status": "pending", "issued_at": None,
         "opened_at": datetime.now(timezone.utc).isoformat(),
     }
+    try:
+        await _db.case_openings.insert_one(dict(opening))
+    except Exception as exc:
+        await _db.users.update_one(
+            {"id": user["id"]},
+            {"$inc": {f"case_inventory.{payload.product_id}": 1}},
+        )
+        raise HTTPException(500, "Не удалось сохранить награду. Кейc возвращён в инвентарь.") from exc
     await _db.users.update_one({"id": user["id"]}, {"$push": {"case_history": opening}})
     return {"reward": opening, "message": "Награду выдадут в игре вручную."}
+
+
+@router.get("/admin/case-openings", dependencies=[Depends(require_admin)])
+async def admin_case_openings(status: Optional[str] = None):
+    query = {"status": status} if status else {}
+    docs = await _db.case_openings.find(query, {"_id": 0}).sort("opened_at", -1).to_list(500)
+    return {"openings": docs}
+
+
+@router.post("/admin/case-openings/{opening_id}/issued", dependencies=[Depends(require_admin)])
+async def admin_mark_case_issued(opening_id: str):
+    now = datetime.now(timezone.utc).isoformat()
+    result = await _db.case_openings.update_one(
+        {"id": opening_id, "status": "pending"},
+        {"$set": {"status": "issued", "issued_at": now}},
+    )
+    if result.modified_count == 0:
+        raise HTTPException(404, "Награда не найдена или уже отмечена выданной")
+    await _db.users.update_one(
+        {"case_history.id": opening_id},
+        {"$set": {"case_history.$.status": "issued", "case_history.$.issued_at": now}},
+    )
+    return {"ok": True, "status": "issued"}
 
 
 @router.get("/admin/orders", dependencies=[Depends(require_admin)])
