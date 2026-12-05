@@ -42,7 +42,7 @@ const PaymentBox = ({ order }) => (
         <span className="font-mono text-lg text-gold">{order.code}</span></span>
       <Copy size={16} className="text-gold" />
     </button>
-    <div className="mt-4 flex aspect-square w-40 items-center justify-center border border-white/10 bg-black/40" data-testid="order-qr">
+    <div className="mt-4 flex aspect-square w-32 items-center justify-center border-4 border-white bg-white p-2" data-testid="order-qr">
       {PAYMENT.qrImage ? <img src={PAYMENT.qrImage} alt="QR-код для оплаты" className="h-full w-full object-contain" />
         : <span className="flex flex-col items-center gap-2 text-center font-mono text-[11px] text-zinc-400"><QrCode size={28} />[QR-код]</span>}
     </div>
