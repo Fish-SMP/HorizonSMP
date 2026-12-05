@@ -6,8 +6,7 @@ import { ArrowUpRight, ClipboardList, Loader2, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { PageHeader } from "@/components/motion/Reveal";
 import { formatPrice } from "@/config/shopProducts";
-import { API } from "@/hooks/useCatalog";
-import { getMyOrders } from "@/hooks/useCatalog";
+import { API, getMyOrders } from "@/hooks/useCatalog";
 import { STATUS } from "@/pages/OrderPage";
 
 const dateLabel = (value) => {
