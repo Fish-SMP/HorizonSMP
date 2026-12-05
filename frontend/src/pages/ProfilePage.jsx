@@ -41,7 +41,7 @@ export default function ProfilePage() {
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
                 {cases.filter((product) => Number(inventory[product.id] || 0) > 0).map((product) => (
                   <div key={product.id} className="border border-white/10 bg-black/20 p-3">
-                    <div className="relative"><img src={product.image} alt="" className="aspect-square w-full object-contain" /><span className="absolute -right-1 -top-1 flex h-7 min-w-7 items-center justify-center rounded-full bg-red-600 px-1 font-mono text-xs font-bold text-white">{inventory[product.id]}</span></div>
+                    <div className="relative"><img src={product.image} alt="" className="aspect-square w-full object-contain" /><span className="absolute -right-1 -top-1 flex h-7 min-w-7 items-center justify-center rounded-full bg-zinc-700 px-1 font-mono text-xs font-bold text-white">{inventory[product.id]}</span></div>
                     <p className="mt-2 text-center text-xs font-semibold text-white">{product.name}</p>
                     <button onClick={() => document.getElementById(`case-${product.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" })} className="mt-3 w-full border border-gold/40 py-2 text-xs text-gold">Выбрать</button>
                   </div>
